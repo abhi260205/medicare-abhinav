@@ -28,7 +28,6 @@ import { ToastService } from '../core/toast.service';
         </select>
         <select class="form-control filter-sel" [(ngModel)]="availability" (change)="applyFilters()">
           <option value="">Any Availability</option>
-          <option value="today">Available Today</option>
           <option value="tomorrow">Available Today/Tomorrow</option>
         </select>
         <button class="btn btn-primary" (click)="applyFilters()">Search</button>

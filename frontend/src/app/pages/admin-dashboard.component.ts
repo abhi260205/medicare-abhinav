@@ -17,7 +17,6 @@ import { ToastService } from '../core/toast.service';
       <div style="display:flex; gap:0.5rem;">
         <button class="btn btn-outline" [class.btn-primary]="tab === 'overview'" (click)="tab = 'overview'; loadDashboard()">Overview</button>
         <button class="btn btn-outline" [class.btn-primary]="tab === 'users'" (click)="tab = 'users'; loadUsers()">Doctors &amp; Patients</button>
-        <button *ngIf="tab === 'overview' && data" class="btn btn-outline" (click)="exportCsv()">Export CSV</button>
       </div>
     </div>
 
@@ -246,24 +245,6 @@ export class AdminDashboardComponent implements OnInit {
   deptWidth(count: number): number {
     const max = Math.max(...(this.data?.byDepartment || []).map((d: any) => d.count), 1);
     return Math.round((count / max) * 100);
-  }
-
-  exportCsv() {
-    if (!this.data?.latestAppointments) return;
-    const rows = [
-      ['ID', 'Patient', 'Doctor', 'Specialization', 'Date', 'Slot', 'Status'],
-      ...this.data.latestAppointments.map((a: any) => [
-        a.id, a.patient_name, a.doctor_name, a.specialization, a.appointment_date, a.slot_time, a.status
-      ])
-    ];
-    const csv = rows.map(r => r.join(',')).join('\n');
-    const blob = new Blob([csv], { type: 'text/csv' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = 'medicare_appointments_report.csv';
-    link.click();
-    URL.revokeObjectURL(url);
   }
 
   loadUsers() {

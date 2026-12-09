@@ -7,7 +7,7 @@ exports.listMedicines = async (req, res, next) => {
     const limitNum = Math.min(100, Math.max(1, Number(limit) || 20));
     const offset = (pageNum - 1) * limitNum;
 
-    const conditions = ['is_active = TRUE'];
+    const conditions = ['is_active = TRUE', 'expiry_date > DATE_ADD(CURDATE(), INTERVAL 30 DAY)'];
     const params = [];
 
     if (search.trim()) {

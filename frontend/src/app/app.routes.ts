@@ -25,7 +25,7 @@ export const routes: Routes = [
       { path: 'patient', component: PatientDashboardComponent, canActivate: [authGuard], data: { roles: ['PATIENT'] } },
       { path: 'doctor', component: DoctorDashboardComponent, canActivate: [authGuard], data: { roles: ['DOCTOR'] } },
       { path: 'admin', component: AdminDashboardComponent, canActivate: [authGuard], data: { roles: ['ADMIN'] } },
-      { path: 'doctors', component: DoctorsComponent, canActivate: [authGuard], data: { roles: ['PATIENT', 'ADMIN'] } },
+      { path: 'doctors', component: DoctorsComponent, canActivate: [authGuard], data: { roles: ['PATIENT'] } },
       { path: 'book/:doctorId', component: BookAppointmentComponent, canActivate: [authGuard], data: { roles: ['PATIENT', 'ADMIN'] } },
       { path: 'appointments', component: AppointmentsComponent, canActivate: [authGuard], data: { roles: ['PATIENT', 'DOCTOR', 'ADMIN'] } },
       { path: 'prescriptions', component: PrescriptionsComponent, canActivate: [authGuard], data: { roles: ['PATIENT', 'DOCTOR', 'PHARMACIST', 'ADMIN'] } },

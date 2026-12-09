@@ -168,7 +168,7 @@ export class ShellComponent implements OnInit {
     { label: 'Dashboard', route: '/patient', icon: '🏠', roles: ['PATIENT'] },
     { label: 'Dashboard', route: '/doctor', icon: '🩺', roles: ['DOCTOR'] },
     { label: 'Admin Overview', route: '/admin', icon: '📊', roles: ['ADMIN'] },
-    { label: 'Find Doctors', route: '/doctors', icon: '🔍', roles: ['PATIENT', 'ADMIN'] },
+    { label: 'Find Doctors', route: '/doctors', icon: '🔍', roles: ['PATIENT'] },
     { label: 'Appointments', route: '/appointments', icon: '📅', roles: ['PATIENT', 'DOCTOR', 'ADMIN'] },
     { label: 'Prescriptions', route: '/prescriptions', icon: '📋', roles: ['PATIENT', 'DOCTOR', 'PHARMACIST', 'ADMIN'] },
     { label: 'Pharmacy & Stock', route: '/pharmacy', icon: '💊', roles: ['PATIENT', 'PHARMACIST', 'ADMIN'] },

@@ -28,7 +28,6 @@ import { ToastService } from '../core/toast.service';
       <div class="grid-3" *ngIf="!loadingTests">
         <div class="card" *ngFor="let t of tests">
           <h3 style="margin:0 0 0.3rem;">{{ t.name }}</h3>
-          <p class="muted">{{ t.description }}</p>
           <div style="margin: 0.75rem 0; font-size:0.9rem;">
             <strong>₹{{ t.price }}</strong> • Report in {{ t.turnaround_hours }} hrs
           </div>

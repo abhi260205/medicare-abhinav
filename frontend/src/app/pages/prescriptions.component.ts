@@ -59,14 +59,14 @@ import { ToastService } from '../core/toast.service';
     </div>
 
     <div class="rx-list" *ngIf="!loading && prescriptions.length > 0">
-      <div class="card rx-card" *ngFor="let rx of prescriptions">
+      <div class="card rx-card" *ngFor="let rx of prescriptions" [class.no-print]="printingRxId !== null && printingRxId !== rx.id">
         <div class="rx-head">
           <div>
             <strong>Rx #{{ rx.id }} — {{ rx.doctor_name }}</strong> ({{ rx.specialization }})<br>
             <span class="muted">Patient: {{ rx.patient_name }} • Date: {{ rx.appointment_date }} • Reason: {{ rx.reason || 'Consultation' }}</span>
           </div>
           <div class="no-print" style="display:flex; gap:0.5rem;">
-            <button class="btn btn-outline btn-sm" (click)="printRx()">Download / Print PDF</button>
+            <button class="btn btn-outline btn-sm" (click)="printRx(rx.id)">Download / Print PDF</button>
             <button *ngIf="role === 'PATIENT'" class="btn btn-primary btn-sm" (click)="orderMedicines(rx)">Order Medicines →</button>
           </div>
         </div>
@@ -123,6 +123,7 @@ export class PrescriptionsComponent implements OnInit {
   patientName = '';
   notes = '';
   rxItems: any[] = [{ medicine_id: null, dose: '', frequency: '', duration: '', quantity: 1 }];
+  printingRxId: number | null = null;
 
   constructor(
     private api: ApiService,
@@ -201,8 +202,12 @@ export class PrescriptionsComponent implements OnInit {
     });
   }
 
-  printRx() {
-    window.print();
+  printRx(rxId: number) {
+    this.printingRxId = rxId;
+    setTimeout(() => {
+      window.print();
+      this.printingRxId = null;
+    }, 50);
   }
 
   orderMedicines(rx: any) {

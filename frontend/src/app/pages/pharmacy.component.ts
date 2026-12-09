@@ -29,10 +29,10 @@ import { ToastService } from '../core/toast.service';
       <div class="card" style="margin-bottom: 1rem;">
         <div class="toolbar">
           <input class="form-control" style="max-width:300px;" [(ngModel)]="search" (keyup.enter)="loadMedicines()" placeholder="Search medicine or category...">
+          <button class="btn btn-primary btn-sm" (click)="loadMedicines()">Search</button>
           <label style="display:flex; align-items:center; gap:0.4rem; font-size:0.85rem; cursor:pointer;">
             <input type="checkbox" [(ngModel)]="lowStockOnly" (change)="loadMedicines()"> Low Stock Only (&lt; 10)
           </label>
-          <button class="btn btn-outline btn-sm" (click)="loadMedicines()">Filter</button>
         </div>
       </div>
 
@@ -78,7 +78,7 @@ import { ToastService } from '../core/toast.service';
                     </button>
                     <div *ngIf="isStaff" style="display:flex; gap:0.35rem;">
                       <button class="btn btn-outline btn-sm" (click)="openEditModal(m)">Edit</button>
-                      <button class="btn btn-danger btn-sm" (click)="deleteMed(m.id)">Delete</button>
+                      <button class="btn btn-danger btn-sm" (click)="confirmDeleteMed = m">Delete</button>
                     </div>
                   </td>
                 </tr>
@@ -158,6 +158,18 @@ import { ToastService } from '../core/toast.service';
       <div *ngIf="!loadingOrders && orders.length === 0" class="empty-state">No orders yet.</div>
     </div>
 
+    <!-- Delete Medicine Confirmation Modal -->
+    <div class="modal-backdrop" *ngIf="confirmDeleteMed" (click)="confirmDeleteMed = null">
+      <div class="modal-box" style="max-width:420px;" (click)="$event.stopPropagation()">
+        <h3 style="margin-top:0;">Remove Medicine</h3>
+        <p>Are you sure you want to remove <strong>{{ confirmDeleteMed.name }}</strong> from the pharmacy inventory?</p>
+        <div style="display:flex; gap:0.5rem; justify-content:flex-end; margin-top:1.25rem;">
+          <button class="btn btn-outline" (click)="confirmDeleteMed = null">Cancel</button>
+          <button class="btn btn-danger" (click)="deleteMed(confirmDeleteMed.id)">Remove</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Add/Edit Medicine Modal -->
     <div class="modal-backdrop" *ngIf="medModalOpen" (click)="medModalOpen = false">
       <div class="modal-box" (click)="$event.stopPropagation()">
@@ -209,6 +221,7 @@ export class PharmacyComponent implements OnInit {
   medModalOpen = false;
   editingMedId: number | null = null;
   medForm: any = { name: '', category: '', description: '', price: 0, stock: 0, expiry_date: '' };
+  confirmDeleteMed: any = null;
 
   constructor(private api: ApiService, private auth: AuthService, private toast: ToastService) {}
 
@@ -314,9 +327,12 @@ export class PharmacyComponent implements OnInit {
   }
 
   deleteMed(id: number) {
-    if (!confirm('Remove this medicine?')) return;
     this.api.deleteMedicine(id).subscribe({
-      next: () => { this.toast.success('Medicine removed'); this.loadMedicines(); },
+      next: () => {
+        this.toast.success('Medicine removed');
+        this.confirmDeleteMed = null;
+        this.loadMedicines();
+      },
       error: () => this.toast.error('Delete failed')
     });
   }

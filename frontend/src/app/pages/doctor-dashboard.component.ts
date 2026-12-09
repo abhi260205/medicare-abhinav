@@ -21,11 +21,10 @@ import { ToastService } from '../core/toast.service';
     <div *ngIf="loading" class="spinner"></div>
 
     <ng-container *ngIf="!loading && data">
-      <div class="grid-4" style="margin-bottom: 1.25rem;">
+      <div class="grid-3" style="margin-bottom: 1.25rem;">
         <div class="card"><div class="kpi-label">Today's Queue</div><div class="kpi-val">{{ data.kpis.todayTotal }}</div></div>
         <div class="card"><div class="kpi-label">Pending</div><div class="kpi-val">{{ data.kpis.todayPending }}</div></div>
         <div class="card"><div class="kpi-label">Completed Today</div><div class="kpi-val">{{ data.kpis.todayCompleted }}</div></div>
-        <div class="card"><div class="kpi-label">Total Patients</div><div class="kpi-val">{{ data.kpis.totalPatients }}</div></div>
       </div>
 
       <div class="card">
