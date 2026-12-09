@@ -74,3 +74,18 @@ Open **http://localhost:4200** in your browser.
 - **Pharmacy Stock & Expiry (R4, R8):** Checkout runs inside a MySQL transaction with `SELECT ... FOR UPDATE` row locking. Out-of-stock, insufficient stock (`"Only X left in stock"`), and expired medicines (`expiry_date < CURDATE()`) are rejected with `400`.
 - **Strict RBAC & Scoping (R5, R6):** Every protected route validates the JWT and role (`401`/`403`), and queries are scoped by `req.user.id` so patients only see their own data and doctors only see their own queue/patients.
 - **Soft Deletes & Deactivation (R9):** Deleting a medicine sets `is_active = FALSE` to preserve prescription/order history; deactivating a doctor sets `is_available = FALSE` so they disappear from search and cannot be booked.
+
+
+## Screenshots of the web app
+
+Note to open: hold Alt key and click
+
+![alt text](image.png)
+
+![alt text](<Screenshot 2026-12-09 at 5.55.36 PM.png>)
+
+![alt text](<Screenshot 2026-12-09 at 5.55.36 PM-1.png>)
+
+![alt text](<Screenshot 2026-12-09 at 5.56.59 PM.png>)
+
+![alt text](<Screenshot 2026-12-09 at 5.57.47 PM.png>)
